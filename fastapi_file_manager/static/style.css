@@ -1,0 +1,364 @@
+/* Custom styling for the exact UI format: 📁 folder_name                              📌 📁💻 ℹ️ */
+
+body {
+    font-family: 'Courier New', monospace;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+.container-fluid {
+    padding: 20px;
+}
+
+/* Sidebar styling */
+.sidebar {
+    background-color: #2d2d2d;
+    border-radius: 8px;
+    padding: 20px;
+    margin-right: 20px;
+    height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.sidebar h2, .sidebar h3 {
+    color: #4CAF50;
+    margin-bottom: 20px;
+}
+
+/* Main content area */
+.col-md-6 {
+    background-color: #2d2d2d;
+    border-radius: 8px;
+    padding: 20px;
+    height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+/* Current path styling */
+.current-path {
+    background-color: #3d3d3d;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.current-path h4 {
+    color: #4CAF50;
+    margin: 0;
+}
+
+/* File tree container */
+.file-tree-container {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+}
+
+/* File row styling - exact format you requested */
+.file-row {
+    display: flex;
+    align-items: center;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 0.2s;
+}
+
+.file-row:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.file-row:focus {
+    outline: 2px solid #4CAF50;
+    outline-offset: -2px;
+    background-color: rgba(76, 175, 80, 0.1);
+}
+
+.file-name {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-right: 20px;
+}
+
+.file-icon {
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.file-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+/* Action buttons - styled as icons */
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.1);
+}
+
+/* Indentation for nested items - now handled by margin-left */
+.file-indent {
+    display: inline-block;
+    width: 0px;
+}
+
+/* Expand/collapse buttons */
+.expand-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 2px 4px;
+    margin-right: 4px;
+    color: #4CAF50;
+    transition: all 0.2s;
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.expand-btn:hover {
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 2px;
+    transform: scale(1.1);
+}
+
+.expand-placeholder {
+    display: inline-block;
+    width: 16px;
+    margin-right: 4px;
+}
+
+/* Tree children container */
+.tree-children {
+    margin-left: 0;
+}
+
+/* Tree controls */
+.tree-controls {
+    background-color: #3d3d3d;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Improved tree structure */
+.file-row {
+    position: relative;
+}
+
+/* Visual tree lines - only show for nested items */
+.file-row[data-level="0"] {
+    border-left: 2px solid transparent;
+}
+
+.file-row[data-level="1"] {
+    border-left: 2px solid rgba(76, 175, 80, 0.4);
+}
+
+.file-row[data-level="2"] {
+    border-left: 2px solid rgba(76, 175, 80, 0.3);
+}
+
+.file-row[data-level="3"] {
+    border-left: 2px solid rgba(76, 175, 80, 0.2);
+}
+
+.file-row[data-level="4"] {
+    border-left: 2px solid rgba(76, 175, 80, 0.1);
+}
+
+/* Ensure proper spacing and alignment */
+.file-name {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+/* Pinned items styling */
+.pinned-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pinned-name {
+    cursor: pointer;
+    color: #4CAF50;
+    text-decoration: underline;
+}
+
+.pinned-name:hover {
+    color: #66BB6A;
+}
+
+/* Stats styling */
+.stats {
+    background-color: #3d3d3d;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    color: #4CAF50;
+}
+
+.stat-value {
+    font-weight: bold;
+}
+
+/* Recent pins */
+.recent-pin {
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Search results */
+#searchResults {
+    background-color: #3d3d3d;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+#searchResultsList .file-row {
+    background-color: rgba(76, 175, 80, 0.1);
+}
+
+/* Modal styling */
+.modal-content {
+    background-color: #2d2d2d;
+    color: #ffffff;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-body {
+    background-color: #1a1a1a;
+}
+
+/* Form controls */
+.form-control {
+    background-color: #3d3d3d;
+    border: 1px solid #555;
+    color: #ffffff;
+}
+
+.form-control:focus {
+    background-color: #3d3d3d;
+    border-color: #4CAF50;
+    color: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 4px;
+}
+
+.btn-primary {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+}
+
+.btn-primary:hover {
+    background-color: #45a049;
+    border-color: #45a049;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+.btn-outline-danger {
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-outline-danger:hover {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .sidebar {
+        margin-right: 0;
+        margin-bottom: 20px;
+        height: auto;
+    }
+    
+    .col-md-6, .col-md-3 {
+        height: auto;
+        margin-bottom: 20px;
+    }
+}
+
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #4CAF50;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* File type specific colors */
+.file-row[data-type="directory"] .file-icon {
+    color: #FFD700;
+}
+
+.file-row[data-type="file"] .file-icon {
+    color: #87CEEB;
+}
+
+.file-row[data-type="image"] .file-icon {
+    color: #FF69B4;
+}
+
+.file-row[data-type="video"] .file-icon {
+    color: #FF6347;
+}
+
+.file-row[data-type="audio"] .file-icon {
+    color: #9370DB;
+}
